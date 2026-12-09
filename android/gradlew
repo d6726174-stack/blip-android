@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+#
+# Gradle start up script for UN*X
+#
+### BEGIN INIT
+if [ -n "$GRADLE_HOME" ] ; then
+  JAVA_CMD="$GRADLE_HOME/bin/java"
+else
+  if [ -n "$JAVA_HOME" ] ; then
+    JAVA_CMD="$JAVA_HOME/bin/java"
+  else
+    JAVA_CMD="java"
+  fi
+fi
+
+if [ ! -x "$JAVA_CMD" ] ; then
+  echo "Error: JAVA_HOME is not defined correctly." >&2
+  echo "  We cannot execute $JAVA_CMD" >&2
+  exit 1
+fi
+
+WRAPPER_JAR="$( cd "$( dirname "$0" )" && pwd )/gradle/wrapper/gradle-wrapper.jar"
+
+if [ ! -f "$WRAPPER_JAR" ] ; then
+  echo "Error: Could not find $WRAPPER_JAR" >&2
+  exit 1
+fi
+
+exec "$JAVA_CMD" -jar "$WRAPPER_JAR" "$@"
+### END INIT
