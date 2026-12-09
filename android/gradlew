@@ -19,6 +19,7 @@ if [ ! -x "$JAVA_CMD" ] ; then
   exit 1
 fi
 
+# Resolve the location of the gradle wrapper jar
 WRAPPER_JAR="$( cd "$( dirname "$0" )" && pwd )/gradle/wrapper/gradle-wrapper.jar"
 
 if [ ! -f "$WRAPPER_JAR" ] ; then
