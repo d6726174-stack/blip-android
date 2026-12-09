@@ -26,8 +26,8 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           cmdline-tools-version: 'latest'
-          # NO api-level, ndk-version, build-tools-version, packages
-          # These are managed by Gradle (compileSdk in build.gradle.kts)
+          # NO packages, api-level, ndk-version, build-tools-version
+          # Gradle handles everything via compileSdk in build.gradle.kts
 
       - name: Cache Gradle packages
         uses: actions/cache@v4
