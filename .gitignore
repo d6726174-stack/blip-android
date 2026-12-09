@@ -1,0 +1,26 @@
+# Windows build artifacts (heavy)
+Blip-Windows-x64-1.1.4/
+
+# Android build outputs
+android/*.apk
+android/.gradle/
+android/build/
+android/app/build/
+
+# IDE & OS junk
+.DS_Store
+Thumbs.db
+
+# Local Gradle wrapper (generated)
+android/gradlew
+android/gradlew.bat
+android/gradle/wrapper/gradle-wrapper.jar
+
+# Keystore (never commit!)
+*.keystore
+*.jks
+
+# Temporary files
+*.tmp
+*.temp
+*.log
