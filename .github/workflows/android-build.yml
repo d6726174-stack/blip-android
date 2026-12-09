@@ -39,20 +39,10 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Fix gradlew line endings and make executable
+      - name: Build Release APK (using system gradle)
         run: |
           cd android
-          sed -i 's/\r$//' gradlew
-          chmod +x gradlew
-
-      - name: Build Release APK
-        run: |
-          cd android
-          unset GRADLE_HOME
-          ./gradlew assembleRelease --no-daemon --stacktrace
-        env:
-          GRADLE_HOME: ""
-          GRADLE_USER_HOME: /tmp/gradle
+          gradle assembleRelease --no-daemon --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
