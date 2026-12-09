@@ -10,9 +10,6 @@ jobs:
     name: Build Release APK
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      GRADLE_HOME: ""
-      GRADLE_USER_HOME: ${{ runner.temp }}/gradle
 
     steps:
       - name: Checkout repository
@@ -37,7 +34,7 @@ jobs:
         with:
           path: |
             ~/.gradle/caches
-            ${{ runner.temp }}/gradle/wrapper
+            ~/.gradle/wrapper
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
@@ -53,6 +50,9 @@ jobs:
           cd android
           unset GRADLE_HOME
           ./gradlew assembleRelease --no-daemon --stacktrace
+        env:
+          GRADLE_HOME: ""
+          GRADLE_USER_HOME: /tmp/gradle
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
