@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Blip</string>
+    <string name="blipgo_discovery_notification_title">Blip GO: поиск ПК</string>
+    <string name="blipgo_discovery_notification_text">Поиск компьютера в локальной сети…</string>
+    <string name="blipgo_foreground_service_label">Blip GO синхронизация</string>
+    <string name="blipgo_foreground_service_description">Поддерживает соединение с ПК для синхронизации</string>
+</resources>
