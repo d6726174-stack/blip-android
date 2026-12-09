@@ -22,13 +22,11 @@ jobs:
           java-version: '17'
           cache: 'gradle'
 
-      - name: Set up Android SDK
+      - name: Setup Android SDK
         run: |
-          # Use pre-installed Android SDK on ubuntu-latest
           echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
           echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
           echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
-          # Accept licenses
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
 
       - name: Cache Gradle packages
@@ -41,13 +39,19 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x android/gradlew
+      - name: Fix gradlew line endings and make executable
+        run: |
+          cd android
+          sed -i 's/\r$//' gradlew
+          chmod +x gradlew
 
       - name: Build Release APK
         run: |
           cd android
           ./gradlew assembleRelease --no-daemon --stacktrace
+        env:
+          JAVA_HOME: ${{ java-home }}
+          ANDROID_HOME: /usr/local/lib/android/sdk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -55,3 +59,12 @@ jobs:
           name: BlipGO-release-apk
           path: android/app/build/outputs/apk/release/app-release.apk
           retention-days: 30
+
+      - name: Create Release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: android/app/build/outputs/apk/release/app-release.apk
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
