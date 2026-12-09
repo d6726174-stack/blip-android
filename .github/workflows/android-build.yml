@@ -25,10 +25,9 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: 34
-          ndk-version: r26c
-          build-tools-version: '34.0.0'
           cmdline-tools-version: 'latest'
+          # api-level, ndk-version, build-tools-version managed by Gradle (compileSdk in build.gradle.kts)
+          # platform-tools installed automatically with cmdline-tools
 
       - name: Cache Gradle packages
         uses: actions/cache@v4
