@@ -1,0 +1,170 @@
+{
+  "cell": {
+    "width": 40,
+    "height": 40
+  },
+  "viewBox": "-21 -20 142 142",
+  "bodies.png": {
+    "rows": [
+      "triangle",
+      "square",
+      "pentagon",
+      "triangleDown",
+      "diamond",
+      "circle",
+      "heart",
+      "hexagon"
+    ],
+    "columns": [
+      "#f5eadc",
+      "#ffc87d",
+      "#ffad91",
+      "#f6848e",
+      "#f4a8cc",
+      "#ccadf5",
+      "#a6a8f3",
+      "#89bdf7",
+      "#8ad9eb",
+      "#8ddbc4",
+      "#b9db86",
+      "#f7df85"
+    ]
+  },
+  "arms.png": {
+    "rows": [
+      "triangle",
+      "square",
+      "pentagon",
+      "triangleDown",
+      "diamond",
+      "circle",
+      "heart",
+      "hexagon"
+    ],
+    "columns": [
+      "attached",
+      "floating"
+    ],
+    "referenceColor": "#ccadf5"
+  },
+  "legs.png": {
+    "rows": [
+      "triangle",
+      "square",
+      "pentagon",
+      "triangleDown",
+      "diamond",
+      "circle",
+      "heart",
+      "hexagon"
+    ],
+    "columns": [
+      "attached",
+      "floating"
+    ],
+    "referenceColor": "#ccadf5"
+  },
+  "textures.png": {
+    "rows": [
+      "triangle",
+      "square",
+      "pentagon",
+      "triangleDown",
+      "diamond",
+      "circle",
+      "heart",
+      "hexagon"
+    ],
+    "columns": [
+      "dots",
+      "lines",
+      "grid",
+      "cross",
+      "noise"
+    ],
+    "referenceColor": "#ccadf5"
+  },
+  "eyes/{shape}.png": {
+    "shapes": [
+      "triangle",
+      "square",
+      "pentagon",
+      "triangleDown",
+      "diamond",
+      "circle",
+      "heart",
+      "hexagon"
+    ],
+    "rows": [
+      "rim",
+      "plain",
+      "frog",
+      "raised_rim",
+      "raised_plain"
+    ],
+    "columns": [
+      {
+        "expression": "open",
+        "pupils": false
+      },
+      {
+        "expression": "open",
+        "pupils": true
+      },
+      {
+        "expression": "angry",
+        "pupils": false
+      },
+      {
+        "expression": "angry",
+        "pupils": true
+      },
+      {
+        "expression": "sad",
+        "pupils": false
+      },
+      {
+        "expression": "sad",
+        "pupils": true
+      },
+      {
+        "expression": "half",
+        "pupils": false
+      },
+      {
+        "expression": "half",
+        "pupils": true
+      },
+      {
+        "expression": "squint",
+        "pupils": false
+      },
+      {
+        "expression": "squint",
+        "pupils": true
+      }
+    ],
+    "unavailable": {
+      "heart": [
+        "frog"
+      ]
+    }
+  },
+  "mouths/{id}.png": {
+    "ids": [
+      "smile",
+      "flat",
+      "teeth",
+      "cat",
+      "tongue",
+      "tongue_line",
+      "fang",
+      "o",
+      "open",
+      "fangs",
+      "frown",
+      "drool"
+    ],
+    "viewBox": "0 0 100 100"
+  }
+}
