@@ -20,7 +20,8 @@ if [ ! -x "$JAVA_CMD" ] ; then
 fi
 
 # Resolve the location of the gradle wrapper jar
-WRAPPER_JAR="$( cd "$( dirname "$0" )" && pwd )/gradle/wrapper/gradle-wrapper.jar"
+APP_HOME=$(cd "$(dirname "$0")" && pwd)
+WRAPPER_JAR="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
 
 if [ ! -f "$WRAPPER_JAR" ] ; then
   echo "Error: Could not find $WRAPPER_JAR" >&2
